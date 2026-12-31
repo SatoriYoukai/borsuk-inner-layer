@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A ten-point test for the strict inner layer},pdfauthor={Siyuan Li}}
+\newcommand{\R}{\mathbb R}
+\newtheorem*{proposition}{Proposition}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-2em}A ten-point test for the strict inner layer}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We construct ten points of diameter one in $\R^4$. Throughout an open ball
+of centers, the same eight inner points require four colors and the same
+seven-cycle exceeds the signed deviation threshold $\pi/3$ at every step.
+The two remaining points are adjacent and each sees all four colors in a
+quadrant coloring. Changing two inner labels gives a four-coloring of
+the whole set.
+\end{abstract}
+
+\noindent\textbf{Motivation.}
+We thank Chen Zhisui for his
+\href{https://github.com/SatoriYoukai/SatoriYoukai/issues/1}{public post of 30 December 2026}
+on inner edges with both ends nonleaves in the whole diameter graph.
+The post leaves the layer unspecified. We take the threshold from
+\href{https://hexagonmath.org/pdf/2612.05638v1\#page=4}{Lemma~3 of his
+\emph{Upper Bounds for the Borsuk Numbers in Dimensions Four through Eight}}
+and use a strict inequality. We make no priority claim.
+
+\smallskip
+\noindent\textbf{Contributions and verification.}
+Siyuan Li organized the project and set its goals and review criteria.
+Google Antigravity with Gemini 4 Neon assisted with the preliminary
+exploration of the spindle graph. OpenAI Codex with GPT models developed
+the construction and proof, prepared the manuscript and code and conducted
+internal checks. There has been no independent human verification.
+
+\section{Which conditions can hold together?}
+For a finite set $K$ of diameter one, write $x\sim y$ for $|x-y|=1$.
+A strict $j$-partition divides $K$ into at most $j$ parts of diameter
+strictly below one. By finiteness this is equivalent to a proper
+$j$-coloring of its diameter graph. Put
+\[
+ t(O)=\max_{x\sim y}\min\{|x-O|^2,|y-O|^2\},\qquad
+ I(O)=\{x\in K:|x-O|^2<t(O)\}.
+\]
+An edge attaining the maximum is an \emph{active chord}. Replacing $<$
+by $\le$ gives the closed layer $A(O)$. For an active chord $pq$ with
+midpoint $m$, let $w_x$ denote the projection of $x-m$ onto the plane
+$W=\{q-p,m-O\}^{\perp}$ when the two vectors are independent.
+Identify the oriented plane with $\mathbb C$.
+
+\begin{proposition}
+There is a full-dimensional ten-point set $K=V\cup\{p,q\}\subset\R^4$
+of diameter one and an open ball of centers $O$ such that throughout the ball
+\[
+ \tfrac14<t(O)=|p-O|^2<|q-O|^2<\tfrac12,\quad
+ I(O)=V,\qquad A(O)=V\cup\{p\}.
+\]
+The only active chord is $pq$. Both $V$ and $K$ require exactly four
+colors. With a suitable orientation, a fixed directed simple seven-cycle in
+$V$ satisfies
+\[
+ \pi/3<\delta(x,y)=\arg(-w_y/w_x)<\pi/2
+ \quad\text{on every step }x\to y.
+\]
+\end{proposition}
+
+The companion paper \emph{Cycles and rays in the strict inner layer of a
+four-dimensional diameter graph} (\texttt{main.pdf}) gives necessary
+conditions for failure of a strict five-partition. Here $V$ admits no
+strict three-partition, two singletons cover $K\setminus V$, and every
+cycle vertex has two neighbors inside $I(O)$. Even with the stronger
+stepwise bound, these conditions do not imply such failure. The general
+question remains open.
+
+\newpage
+\section{An exact realization from an integer table}
+Write $V=\{X_0,\ldots,X_7\}$ and use indices for vertices and $ij$ for
+an unordered edge. Fix $X_8=p=(0,-1/2,0,0)$ and $X_9=q=-p$. We prescribe
+the complete edge list by giving the inner edges, the neighbors in $V$
+of each endpoint, and the edge $pq$.
+\[
+\begin{aligned}
+ M&=\{01,02,12,13,23,04,05,45,46,56,36\},\\
+ E(V)&=M\cup\{17,67\},\\
+ N(p)\cap V&=\{0,2,4,6,7\},\qquad N(q)\cap V=\{1,3,4,7\}.
+\end{aligned}
+\]
+Let $E$ consist of the 22 prescribed edges other than $pq$.
+Divide each row below by $D=10^8$ to obtain a starting point $x_i$.
+We also put $x_8=p$, $x_9=q$ and $O_0=(.329,-.001,0,0)$.
+\[
+\begin{array}{c|rrrr}
+ i &\multicolumn{4}{c}{D x_i}\\ \hline
+ 0&41573468& 23897167& 52962732& -2409227\\
+ 1&17432507&-39654816& -6758489& 40155255\\
+ 2&24743343& 34993583&-44256828&-14324492\\
+ 3&51527391&-17265162& 31538220&-42727821\\
+ 4&77818716&        0&-35870755& 12551349\\
+ 5& 1104715&-40846914& -6614286&-27330359\\
+ 6& 4911594& 48069024& 12833024& 13916043\\
+ 7&83430878&        0&   760789&-23210122
+\end{array}
+\]
+Numerical optimization supplied the table. The accompanying integer
+checks (\texttt{python -IBS verify.py}, Python 3.10 or later) certify the
+starting bounds here and in Section~3. Write $x=(x_0,\ldots,x_7)\in\R^{32}$,
+$F_{ij}(x)=|x_i-x_j|^2-1$ for $ij\in E$ and $J=F'(x)$. Then
+\[
+ \max_{ij\in E}|F_{ij}(x)|=159961662/D^2<2\cdot10^{-8},
+ \qquad JJ^\top-\tfrac1{25}I\ \text{is positive definite}.
+\]
+All squared pair distances exceed $.03$ and those for nonedges are below
+$.91$. For $i<8$, $|x_i-O_0|^2<.347$. The four rows $x_i-p$, $0\le i<4$,
+have determinant of absolute value greater than $.15$.
+
+To check positivity, form $H=DJ$ with block $k<8$ of row $ij$ equal to
+$2(\mathbf1_{i=k}-\mathbf1_{j=k})D(x_i-x_j)$. In $G=HH^\top-D^2I/25$
+replace each trailing entry $G_{ij}$ after pivot $G_{kk}$ by
+$(G_{kk}G_{ij}-G_{ik}G_{kj})/b$, starting with $b=1$ and subsequently
+using the preceding pivot for $b$. All divisions are exact and all 22
+pivots positive. Each trailing matrix is a positive multiple of the Schur
+complement, proving the claim.
+
+Set $L=J^\top(JJ^\top)^{-1}$. Then $JL=I$ and $L^\top L=(JJ^\top)^{-1}$,
+so $\|L\|\le5$ in Euclidean norms. For $|u|\le10^{-6}$ in $\R^{22}$ put $\Delta=Lu$, extended
+by $\Delta_8=\Delta_9=0$. Then
+\[
+ F(x+Lu)=F(x)+u+B(u),\qquad B_{ij}(u)=|\Delta_i-\Delta_j|^2 .
+\]
+Each difference has norm at most $10^{-5}$ and Lipschitz constant at
+most $10$. Thus $-F(x)-B(u)$ has norm at most
+$\sqrt{22}(2\cdot10^{-8}+10^{-10})<10^{-6}$ and Lipschitz constant at
+most $2\sqrt{22}\cdot10^{-5}\cdot10<1$. The contraction principle gives a fixed point $u_*$ in the closed ball.
+Then $X=x+Lu_*$ realizes all 22 equations exactly.
+Each point moves by at most $5\cdot10^{-6}$. Squared distances change
+by less than $.0001$ since lengths are below two, also for distances
+to $O_0$. Replacing the four determinant rows in turn changes its value
+by at most $4\cdot 5\cdot10^{-6}\cdot 2^3<.001$. This proves full
+dimension and verifies the entire diameter graph.
+
+\newpage
+\section{Moving the center and testing the coloring}
+At $O_0$ we have $|X_i-O_0|^2<.348$ for $i<8$, while
+$|p-O_0|^2=.357242$ and $|q-O_0|^2=.359242$. Throughout
+$|O-O_0|<10^{-5}$ each squared distance changes by less than $.0001$.
+Every edge except $pq$ meets $V$, so $pq$ remains uniquely active and
+the two layers are as claimed.
+
+\paragraph{The moving plane.}
+Here $m=0$ and $n=q-p$ is the second coordinate vector.
+Write $f$ for the first coordinate vector and $f'$ for the unit direction
+of the projection of $O$ onto $n^\perp$. That projection is within
+$10^{-5}$ of $.329 f$, so $|f'-f|\le 2\cdot10^{-5}/.329$.
+Rotate $f$ to $f'$ in their span, fixing its orthogonal complement
+(use the identity when they coincide). This rotation $R$ takes the last
+coordinate plane to $W$ and satisfies $\|R-I\|=|f'-f|$.
+Use the transported coordinates on $W$. Then $w_i=w_{X_i}$ consists
+of the last two coordinates of $R^{-1}X_i$.
+
+We allow an additional displacement $a$ of the planar origin with
+$|a|\le .001$. Put $s_i=w_i-a$ and let $v_i$ be the last two coordinates
+of $x_i$, for $i<8$. Since $|X_i|\le1$ by the midpoint formula,
+\[
+ |s_i-v_i|\le .001+2\cdot10^{-5}/.329+5\cdot10^{-6}<.0011 .
+\]
+The checks give $.18<|v_i|<.6$. Changing $v$ to $s$ therefore changes
+each pairwise dot product or determinant by at most
+$1.2\cdot.0011+.0011^2<.0014$.
+
+\paragraph{The same cycle.}
+For every inner edge $ij$ we have $v_i\cdot v_j<-.01$.
+For the indicated direction of the cycle the checks also give
+\[
+ C=(0,5,4,6,3,2,1,0),\qquad
+ -\det(v_i,v_j)+\tfrac74 v_i\cdot v_j>.01\quad(i\to j\text{ in }C).
+\]
+For $s$ the dot products stay negative and the last expression stays
+positive since $(1+7/4)\cdot.0014<.01$. Thus $-s_j/s_i$ lies in the
+first quadrant with imaginary to real ratio
+$\det(s_i,s_j)/(s_i\cdot s_j)>7/4>\sqrt3$. In particular $a=0$ gives the stated
+strict bounds on the principal signed deviation. Reversing the plane
+orientation only requires reversing the traversal. The product of the
+seven ratios is $-1$, so the deviations sum to $3\pi$, the only odd
+multiple of $\pi$ in $(7\pi/3,7\pi/2)$. Every nonempty prefix from any
+starting vertex, even under repetition, averages strictly above $\pi/3$.
+
+\paragraph{A coloring with no five-color extension.}
+Use axes $(4,1)/\sqrt{17}$ and $(-1,4)/\sqrt{17}$, numbering the quadrants
+$0,1,2,3$ counterclockwise from the quadrant with both coordinates positive.
+The checks give absolute dot products above $.1$ with both unnormalized
+axes for every $v_i$. The signs persist for $s_i$ since
+$\sqrt{17}\cdot.0011<.1$. The resulting labels in index order are
+\[
+ (3,0,2,3,1,2,0,2).
+\]
+Negative dot products make this a proper inner coloring. Neighbors of
+$p$ in quadrants $0,1,2,3$ are respectively $6,4,2,0$, and for $q$
+we can take $1,4,7,3$. Seven of these eight entries are vertices of $C$.
+They represent six distinct cycle vertices because $4$ occurs twice.
+Vertex $7$ lies outside $C$. Both ends would need the fifth color, impossible on $pq$.
+
+Recolor vertex $1$ from $0$ to $1$, then vertex $0$ from $3$ to $0$. Both steps preserve
+properness on $V$. Giving $p,q$ colors $3,0$ yields the full coloring
+$(0,1,2,3,1,2,0,2,3,0)$. Three colors are impossible even on the
+Moser spindle $M$. Triangles $012,123$ force $0,3$ to agree, and
+$045,456$ force $0,6$ to agree, contradicting $36$. The script checks
+all single-edge deletions of $M$ for three-colorability. Since $M$
+has no isolated vertices it is four-critical. This completes the proof.
+\end{document}

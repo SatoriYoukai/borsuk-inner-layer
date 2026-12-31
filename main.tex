@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cycles and rays in the strict inner layer of a four-dimensional diameter graph},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inter}{\operatorname{int}_K}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Arg}{Arg}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{Cycles and rays in the strict inner layer\\of a four-dimensional diameter graph}
+\author{Siyuan Li\thanks{Siyuan Li organized the project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the proofs, prepared the manuscript
+and conducted the internal reviews. There has been no independent human
+verification.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a compact set of diameter one in four dimensions cannot be
+partitioned into five or fewer parts of strictly smaller diameter.
+We choose a center and the smallest closed ball about it meeting
+at least one endpoint of every diameter edge. Strictly inside this
+ball there is a simple cycle or a one-way infinite simple path of
+diameter edges. After projection to a suitable plane, the signed
+deviation from antipodal directions averages at least $\pi/3$ on
+every nonempty initial segment.
+\end{abstract}
+
+\section{Which edges must lie inside?}
+
+Let $K\subset\R^4$ be compact of diameter one. Write $x\sim y$ for
+$x,y\in K$ with $|x-y|=1$. For $O\in\R^4$ put
+\[
+ t(O)=\max_{x\sim y}\min\{|x-O|^2,|y-O|^2\},\qquad
+ I(O)=\{x\in K:|x-O|^2<t(O)\}.
+\]
+The maximum exists by compactness. A maximizing edge is an
+\emph{active chord}. We call $I(O)$ the \emph{strict inner layer}.
+A \emph{strict $j$-partition} uses at most $j$ nonempty parts,
+each of diameter strictly below one.
+
+We thank Chen Zhisui for the
+\href{https://github.com/SatoriYoukai/SatoriYoukai/issues/1}{\emph{public post on GitHub}}
+(30 December 2026, 20:51 UTC) that prompted this question.
+Chen described a reduction to an edge in a strict inner layer whose
+ends both have another neighbor in the full graph. The post gives
+neither a layer formula nor a choice of center, so it is unclear
+whether the two reductions use the same layer.
+Our threshold comes from the proof of Lemma~3 in Chen's six-part
+bound. We adapt the center and projection arguments there \cite[Lemmas 1 and 3]{chen}.
+We make no claim of priority.
+
+\begin{theorem}\label{main}
+If $K$ has no strict $5$-partition, one can choose $O$ with
+$1/4<t(O)<1/2$ and a compact $V\subset I(O)$ with no strict
+$3$-partition. There is an active chord $pq$ with midpoint $m$
+and a linear two-plane $W$ perpendicular to both $q-p$ and $m-O$
+with the following properties.
+
+Identify $W$ by a linear isometry with $\mathbb C$ and project $x-m$
+orthogonally to $w_x\in W$. On every edge of $V$ the projections
+are nonzero and have distinct directions. In $V$ there is a simple
+cycle, repeated periodically, or a ray (an infinite path with distinct
+vertices). Its vertices can be ordered $x_0,x_1,\ldots$ along edges so that
+\begin{equation}\label{turn}
+ \frac1k\sum_{i=0}^{k-1}\delta(x_i,x_{i+1})\ge\frac{\pi}{3}
+ \quad(k\ge1),\qquad
+ \delta(x,y)=\Arg(-w_y/w_x)\in(-\pi,\pi).
+\end{equation}
+In particular some edge has at each end another neighbor in $I(O)$.
+\end{theorem}
+
+We make no assertion for a prescribed center, even a circumcenter.
+The bound $t(O)<1/2$ need not give $K\subset B(O,1/\sqrt2)$.
+For a single edge with $O$ at one end we have $t(O)=0$.
+We have not excluded these cycles or rays, so the four-dimensional
+Borsuk problem remains open.
+
+Call a compact subset of $K$ \emph{independent} if it contains no
+edge. By compactness it has diameter strictly below one and can be
+thickened to a closed neighborhood in $K$ with the same property.
+For a compact subset, a strict $j$-partition is equivalent to a cover
+by at most $j$ compact independent sets. Take closures in one direction
+and remove overlaps in order in the other. For an arbitrary bounded
+set of positive diameter, normalize and take the closure. A partition
+restricts to the original set, while the asserted edges may lie in
+the closure.
+
+We work backwards from the path. Section~2 extracts it from a compact
+set that resists a strict $3$-partition. Section~3 splits the active
+endpoints into two compact independent sets. Section~4 extends the
+cover to leave an inner set with the required projection.
+
+\section{From three parts to a walk of diameter edges}
+
+Finite approximations let us retain strict shrinkage when passing
+from a graph coloring to a partition.
+
+\begin{lemma}\label{walk}
+Let $V\subset K$ be compact with no strict $3$-partition.
+Suppose a continuous map $x\mapsto w_x\in\mathbb C$ gives nonzero
+values of distinct directions at the ends of each edge of $V$.
+Then $V$ contains a cycle or ray as in \eqref{turn}.
+\end{lemma}
+
+\begin{proof}
+Cover $V$ by finitely many nonempty compact sets of diameter
+below $1/j$. Join two sets if an edge runs between them. This graph
+has no proper three-coloring, since the union in each color would
+be compact and independent. Pick a representative in each set.
+For all sufficiently large $j$, representatives of adjacent sets
+have nonzero images of distinct directions. Otherwise, along a
+subsequence the two representatives converge to the ends of an
+edge, where these conditions are open.
+
+Give each oriented edge $i\to l$ weight
+$g_{il}=\delta_{il}-\pi/3$, using the representatives in the formula
+for $\delta$. There must be a directed cycle of positive weight.
+Indeed, in its absence let $b_i$ be the maximum weight of a walk
+ending at $i$, allowing any start and the empty walk. Deleting
+closed subwalks never decreases weight, so the maximum exists.
+By $b_l\ge b_i+g_{il}$ and $b_i\ge b_l+g_{li}$, using $\delta_{li}=-\delta_{il}$, we obtain
+\[
+  |\delta_{il}-(b_l-b_i)|\le\pi/3 .
+\]
+Subtract $b_i$ from the argument of each nonisolated representative's
+image. The difference of adjacent corrected angles is within $\pi/3$
+of $\pi$ modulo $2\pi$. Three half-open sectors of width $2\pi/3$
+give a proper coloring, with isolated vertices colored arbitrarily.
+
+Start a positive cycle where its partial weight is minimal, and
+repeat it. Every prefix has nonnegative weight. As $j\to\infty$,
+pass diagonally to a limit of the resulting representative sequences
+in $V$. Consecutive distances tend to one, since they are at least
+$1-2/j$. The argument in \eqref{turn} is continuous at every such
+limiting edge. We have obtained an infinite walk of actual diameter
+edges with all prefix weights nonnegative.
+
+If a simple cycle in $V$ has nonnegative weight, rotate it as above.
+Otherwise every nonempty closed walk has negative weight, by
+decomposition into simple cycles and two-step reversals. The loss
+is at least $\pi/3$, since for a closed walk of length $k$ we have
+$\exp(i\sum\delta)=(-1)^k$. Thus each vertex is visited only
+finitely often. Starting at the first vertex, always go to the
+successor of the current vertex at its last occurrence. This gives
+distinct vertices, and every finite prefix results from deleting
+negative closed walks from an original prefix.
+\end{proof}
+
+\section{Choosing the center}
+
+Assume henceforth that $K$ has no strict $5$-partition. We will
+find a nonempty open ball on which $1/4<t(O)<1/2$. Almost every
+center there will work in Theorem~\ref{main}.
+
+\paragraph{The range of $t$.}
+The squared distances to points of $K$ have a common local Lipschitz
+bound as functions of the center, so $t$ is locally Lipschitz.
+The open set $\Omega=\{t<1/2\}$ is nonempty. Indeed the center of
+a smallest enclosing ball lies in the convex hull of the contact
+points. Otherwise a small move in a strictly separating direction
+reduces the distances near the contact set, with uniform slack on
+the compact remainder. By Carath\'eodory's theorem write the center
+as a convex combination of at most five contact points $x_i$, with
+weights $\lambda_i$. The squared radius is
+\[
+ \tfrac12\sum_{i,j}\lambda_i\lambda_j |x_i-x_j|^2
+ \le \tfrac12(1-\textstyle\sum_i\lambda_i^2)\le 2/5.
+\]
+
+If $t(O)\le1/4$, every edge has an end in
+$A_0=K\cap\overline B(O,1/2)$, and edges in $A_0$ are antipodal
+pairs on the sphere. For $A_0=K$, cover by five closed sets according
+to which vertex of a regular simplex centered at zero maximizes its
+inner product with $x-O$, keeping all ties. No antipodal pair shares
+a maximizer, since the vertex differences span $\R^4$.
+If $z\in K\setminus A_0$, project $x-O$ onto $(z-O)^\perp$.
+Antipodal edges in $A_0$ have nonzero projections, since the sphere
+point directly opposite $z$ is too far from $z$. Use a regular
+tetrahedron in this three-space to cover $A_0$ in the same way.
+Thicken the four independent sets in $K$. The complement of their
+relative interiors is compact and misses $A_0$, hence is independent.
+Both cases give a contradiction, so $t>1/4$ everywhere.
+
+\paragraph{A family of chords to avoid.}
+The difficulty is a connected family of active chords with a common
+midpoint whose set of directions is antipodally symmetric. More precisely,
+exclude centers $O$ admitting $m$ and a nonempty connected compact set
+$C=-C\subset S^3$ with
+\begin{equation}\label{bad}
+ m\pm u/2\in K,\qquad u\perp O-m\quad(u\in C),\qquad
+ t(O)=1/4+|O-m|^2 .
+\end{equation}
+This is a closed condition. Midpoints range over a compact set,
+and the direction sets admit Hausdorff convergent subsequences
+(by uniform compactness of their distance functions on $S^3$).
+The limit retains antipodal symmetry and connectedness. A separation
+into two compact pieces would separate the approximants by disjoint
+small neighborhoods.
+
+Suppose \eqref{bad} holds throughout $\Omega$. Let $M$ be the
+closure of all its witnessing midpoints there, and set
+$L(z)=\max_{m\in M}|z-m|$. Each $m\in M$ still carries such a
+connected symmetric family of chords. On its directions the odd
+function $u\mapsto(z-m)\cdot u$ has a zero. Consequently
+\[
+ t(z)\ge 1/4+L(z)^2
+ \quad\text{for every }z,\qquad
+ t(z)=1/4+L(z)^2\quad\text{on }\Omega
+\]
+by \eqref{bad}. In particular $\Omega=\{L<1/2\}$, since $\Omega$
+is nonempty and both open and relatively closed in this convex set.
+
+We use the fact that two nonempty connected antipodally symmetric
+compact subsets of $S^2$ must intersect. Otherwise take disjoint
+symmetric open neighborhoods. Within each, join a point of the
+compact set to its antipode by a path, using path connectedness
+of the component containing the set. Append the antipodal image of
+the first path to itself to form a loop. If the second path goes
+from $w$ to $-w$, project stereographically from $-w$ with $w$
+going to zero. The loop has odd winding about zero. Indeed antipodes
+project to opposite directions, so the argument change on the first
+half is an odd multiple of $\pi$ and repeats on the second half.
+The second path, up to its first visit to $-w$, projects from zero
+to arbitrarily far away while missing the loop. This contradicts
+constancy of the winding number along that path.
+
+Take $m,n\in M$ with $d=|n-m|>0$, and write $e=(n-m)/d$.
+For directions $u,v$ of the two families put $a=u\cdot e$,
+$b=v\cdot e$, $A=\max(|a|,|b|)$. Comparing the four pairs of
+endpoints gives, with matching signs,
+\begin{equation}\label{cross}
+ d^2+\tfrac12(1\pm u\cdot v)+d|a\pm b|\le1 .
+\end{equation}
+Adding gives $d^2+dA\le1/2$. If $d\ge1/2$, then $A\le1/2$.
+Project both families onto $e^\perp$ and normalize. By the sphere
+fact just proved we can choose $u,v$ with the same projected direction.
+Then
+\[
+ u\cdot v=ab+\sqrt{1-a^2}\sqrt{1-b^2}\ge1-2A^2\ge1/2 .
+\]
+The plus sign in \eqref{cross} forces equality throughout, so
+$d=1/2$ and $a=-b=\pm1/2$. In particular neither family can lie
+entirely in $e^\perp$.
+
+Thus $\diam M\le1/2$. If equality holds, take a diameter endpoint
+$m$, so $L(m)=1/2$. Approach $m$ along a segment from inside
+$\Omega$, staying in $\Omega$ by convexity of $L$. Passing to a
+limit in \eqref{bad} gives a midpoint $n\in M$ at distance $1/2$
+from $m$ with a family perpendicular to $n-m$, a contradiction.
+If $0<d=\diam M<1/2$, take a diameter pair $m,n$ and $e$ as above.
+For small $\eps>0$ both $m-\eps e$ and $n+\eps e$ lie in $\Omega$.
+Their unique farthest points in $M$ are respectively $n,m$ by
+equality in the triangle inequality. Thus \eqref{bad} gives two
+families in $e^\perp$. They have a common direction, contradicting
+\eqref{cross} with $u=v$. Finally if $M=\{m\}$ then $m\in\Omega$
+and $t(m)=1/4$, again impossible. This proves that some nonempty
+open ball in $\Omega$ avoids \eqref{bad}.
+
+\paragraph{A normal condition.}
+For almost every $O$ in this ball, $t$ is differentiable by
+Rademacher's theorem and the following implication holds for each
+$x\in K$ having a neighbor.
+\begin{equation}\label{normal}
+ \max_{y\sim x}|y-O|^2=|x-O|^2=t(O)
+ \quad\Longrightarrow\quad
+ x-O\ \text{is not an outward normal to }\conv K\text{ at }x .
+\end{equation}
+Here an outward normal $a$ satisfies $a\cdot(y-x)\le0$ for all
+$y\in\conv K$. To check the exceptional set as in
+\cite[Lemma 1]{chen}, take a sphere strictly enclosing $\conv K$.
+For $z$ on the sphere let $x$ be its nearest point in $\conv K$
+and $a=(z-x)/|z-x|$. These depend Lipschitz continuously on $z$
+by nonexpansiveness of convex projection and the positive distance
+to the sphere. Every unit normal pair arises this way by extending
+the normal ray to the sphere.
+
+For an exception we have $O=x-sa$ with $0<s<1$, $x\in K$ and
+$\min_{y\sim x}2s\,a\cdot(x-y)=1$. For fixed $z$ at most one $s$
+works. The latter conditions are measurable. On $0\le s\le1$,
+existence of a neighbor giving equality and existence of one giving
+a value at most $1-1/j$ are compact projections. Require the first
+and exclude each of the latter. Fubini's theorem in sphere charts
+gives a null set of parameters, whose Lipschitz image in $\R^4$
+is null as well.
+
+\paragraph{Splitting the active endpoints.}
+Fix such a center and translate it to zero. Write $t=t(0)$ and
+$b=-\nabla t(0)/2$. Every active chord $xy$ contains $b$. Indeed,
+the function $t$ dominates the minimum of the two squared distances
+to $x,y$, with equality at zero. Taking right directional derivatives
+gives $b\cdot v\le\max(x\cdot v,y\cdot v)$ for every $v$, proving
+the claim by separation. If an active chord $pq$ has
+$|p|^2=t<|q|^2$, differentiation gives $b=p$. Then every active
+chord has endpoint $p$, since $p$ is on the boundary of the strictly
+convex ball $\overline B(q,1)$ containing $K$. Thus $p$ and the compact
+set of its active neighbors form the two independent classes.
+
+Suppose now every active chord has equal endpoint radii. Its midpoint
+$m$ is perpendicular to the chord direction, so
+\[
+ |b-m|^2=|b|^2-t+1/4=:c^2 .
+\]
+For $c>0$, split the active endpoints into $P,Q$ at distances
+$1/2-c,1/2+c$ from $b$, respectively. Each active chord joins the
+two compact sets. If $c=0$, all midpoints coincide with $b$.
+The set of oriented chord directions is compact and antipodally
+symmetric. For each $j$, partition it by reachability along finite
+chains of steps shorter than $1/j$. The classes are open and closed,
+hence finite in number by compactness. If each level has an
+antipodally invariant class, a Hausdorff subsequential limit of
+these classes is connected, since shrinking steps cannot bridge
+the gap between two separated compact pieces of the limit.
+This gives \eqref{bad} at $m=b$. Thus at some level the classes
+come in distinct antipodal pairs. Choose one class of each pair
+for $P$ and the other for $Q$, identifying directions $u$ with
+$b+u/2$. Again every active chord joins the two compact sets.
+Each point of $Q$ has just one active neighbor, since it differs
+from $b$ and the chord passes through $b$.
+
+\section{Two independent sets and a compact inner set}
+
+Choose an active chord $pq$ of unequal radii as above if possible.
+Otherwise choose any active chord with $p\in P$, $q\in Q$.
+Fix this chord and the plane $W$ below before choosing any
+$0<\theta<\pi/12$. We will cover $K$ by two compact independent
+sets and a compact $V\subset I(0)$ on whose edges
+\begin{equation}\label{bound}
+ w_x,w_y\ne0,\qquad \angle(w_x,w_y)>\pi/2-\theta .
+\end{equation}
+Here $V$ may depend on $\theta$. It cannot have a strict
+$3$-partition, so Lemma~\ref{walk} will apply.
+
+\paragraph{The projection estimate.}
+With orthogonal unit vectors $n,e$ write
+\[
+ n=q-p,\quad m=(p+q)/2=\beta e+hn,\quad
+ x=m-\xi e+zn+w_x,\quad w_x\in W=\{e,n\}^{\perp}.
+\]
+Here $h=(|q|^2-|p|^2)/2\ge0$, $\beta\ge0$, and $e$ is arbitrary
+in $n^\perp$ if $\beta=0$. Set
+\[
+ A=\{x\in K:|x|^2\le t\},\quad D=K\setminus I(0),\quad
+ F=A\cap\{\xi\le0\},\quad H=A\cap\{\xi\ge0\}.
+\]
+By the definition of $t$, the edges in $D$ are precisely the active chords. For $x\in A$
+the bounds on distances to $p,q$ and to zero give
+\begin{equation}\label{radial}
+ u=\tfrac12-|z|\ge0,\qquad
+ |x-m|^2-\tfrac14\le\min\{u,\,2\beta\xi-2h(z+1/2)\}.
+\end{equation}
+Indeed $|x-m|^2+1/4+|z|\le1$ and $|x|^2\le |p|^2$.
+Thus $F\subset\overline B(m,1/2)$. For $x\in H$ combine the two
+bounds in \eqref{radial} with weights $2h$ and $1$, using
+$u\le z+1/2$, to obtain
+\[
+ \kappa=\frac{2\beta}{1+2h},\quad
+ a=\min(u,\kappa\xi),\qquad
+ E_x=\tfrac14+a-|x-m|^2\ge0 .
+\]
+Crucially $\kappa<1$ follows from
+$\beta^2+(h-1/2)^2=t<1/2$, since $(h+1/2)^2+(h-1/2)^2\ge1/2$.
+This allows us to use the distance estimates of
+\cite[Lemma 3]{chen} without any upper bound on $|q|$ beyond the
+constraints already given.
+
+For $y\in H$ use the variables $\eta,z',w_y,v,a',E_y$
+corresponding to $\xi,z,w_x,u,a,E_x$. Expansion gives
+\begin{equation}\label{deficit}
+\begin{aligned}
+ 1-|x-y|^2={}&(u-a)(1-2v)+(v-a')(1-2a)+2(\xi\eta-aa')\\
+             &+E_x+E_y+2(zz'+|z||z'|)+2w_x\cdot w_y .
+\end{aligned}
+\end{equation}
+Every term except the last is nonnegative. On an edge in
+$H\cap I(0)$, we have $w_x\cdot w_y<0$. Indeed $\xi\eta>0$
+gives $\xi\eta>aa'$, while $\xi=0$ gives $E_x>0$ by strictness
+of the second bound in \eqref{radial}, and similarly for $\eta=0$.
+
+\paragraph{Unequal radii.}
+For $h>0$, equality $|x-m|=1/2$ in $F$ forces $z=-1/2$ by
+\eqref{radial}, hence $x=p$. Thus $F$ is independent.
+Thicken it to a compact independent set $U$ in $K$. Every edge in
+$D$ meets $p$, so $D\setminus\inter U$ is independent.
+Thicken the latter to a compact independent set $Z$. Then
+$V=K\setminus(\inter U\cup\inter Z)$ lies in $H\cap I(0)$ and
+satisfies \eqref{bound}.
+
+\paragraph{Equal radii.}
+Now $h=0$ and $0<\beta<1/2$. Any edge in $F$ is antipodal
+about $m$ and both ends have $\xi=0$ by \eqref{radial}, hence it
+is active. Also $P\subset F$. In fact for $x\in P$,
+\[
+ |x-m|\le|x-b|+|b-m|=1/2,\qquad
+ |x-m|^2=1/4+2\beta\xi
+\]
+by $|x|^2=t$. When $c>0$, equality in the triangle inequality
+requires $x=p$.
+
+Let $U_j$ be the closed $1/j$-neighborhood of $P$ in $K$.
+For large $j$ it is independent and misses $Q$. To add points of
+$F$ to $U_j$ later, we must first provide for the compact set
+\[
+ B_j=\{x\in F:x\sim y\text{ for some }y\in U_j\}.
+\]
+We claim that for all sufficiently large $j$,
+\begin{equation}\label{claim}
+ x\in B_j\setminus Q,\quad r\in A,\quad x\sim r
+ \qquad\Longrightarrow\qquad
+ \text{\eqref{bound} holds for }x,r .
+\end{equation}
+
+The next two steps adapt Chen's planar neighbor estimate and limiting
+argument \cite[\S3.3, (6)--(7), pp.~5--7]{chen}. We change the
+choice of center and the allocation of the cap $F$ to keep $V$
+strictly inside the critical ball.
+
+\smallskip\noindent
+\emph{Neighbors in the chord plane.}
+Every neighbor $r=q-\alpha n-\eta e+w_r$ of $q$ lies in $A$,
+since otherwise $qr$ would be active with unequal radii.
+In particular \eqref{normal} applies to $q$. If $w_r=0$, distances
+to $q,p,0$ give
+\[
+ \alpha^2+\eta^2=1,\qquad \alpha\ge1/2,\qquad
+ 2\beta\eta\ge1-\alpha .
+\]
+We also have $\eta<2\beta\alpha$. Otherwise
+\[
+ q=(\beta/\eta)(q-r)+(1/2-\beta\alpha/\eta)(q-p)
+\]
+is an outward normal, since each difference on the right is normal
+at $q$ to a unit ball containing $K$. Thus
+$0\le\eta<2\beta\alpha<\alpha$ and $\alpha>1/\sqrt2$.
+For $x=q-\ell n+s e+w_x\in F\setminus\{q\}$ we have
+$s\ge0$ and $0<|x-q|^2\le\ell-2\beta s$ by $|x|^2\le t$.
+If $r'\in A$ is close to such a planar neighbor, use primed
+coordinates and $|r'-q|\le1$ to obtain
+\[
+ 1-|x-r'|^2\ge
+ (2\alpha'-1)(\ell-2\beta s)+2s(2\beta\alpha'-\eta')
+            +2w_x\cdot w_{r'} .
+\]
+Both coefficients remain positive, so an edge forces
+$w_x\cdot w_{r'}<0$.
+
+\smallskip\noindent
+\emph{Limits of edges.}
+If \eqref{claim} fails along $j\to\infty$, take counterexamples
+$x_j\sim r_j$ and witnesses $x_j\sim y_j\in U_j$. Pass to limits
+$x,r,y$ respectively. Since $x,y\in F$ and $y\in P$, the edge
+$xy$ is active and $x\in Q$.
+
+If $x=q$, then $y=p$. Pass to a further subsequence with
+$\Delta_j/|\Delta_j|\to v_0$ for $\Delta_j=x_j-q\ne0$. For
+$a_j=y_j$ or $r_j$, with limit $a$, use $|q-a_j|,|x_j-a|\le1$
+and $|x_j-a_j|=|q-a|=1$ to get
+\[
+ 2\Delta_j\cdot(a_j-q)\le|\Delta_j|^2
+                    \le2\Delta_j\cdot(a-q).
+\]
+Hence $v_0$ is perpendicular to $n$ and $r-q$.
+As $\ell_j\ge2\beta s_j\ge0$, the $e$ component also vanishes,
+so $v_0\in W$. Consequently $w_{x_j}$ is eventually nonzero
+with direction tending to $v_0$. If $w_r\ne0$ the limiting angle
+is $\pi/2$. If $w_r=0$ the planar neighbor estimate gives an
+obtuse angle for large $j$. Both contradict failure of \eqref{bound}.
+
+If $x\ne q$, then $c=0$, since for $c>0$ the only point of $P$
+on the sphere about $m$ of radius $1/2$ is $p$, whose antipode is
+$q$. Now $\xi_x=0$, $|x-m|=1/2$ and $x\notin\{p,q\}$, so
+$w_x\ne0$. If $r\in F$, then $r=2m-x$.
+If $r\in H$, \eqref{deficit} gives $w_x\cdot w_r\le0$.
+Were $w_r=0$, all nonnegative terms would vanish. Since
+$u>0$ and $a=0$, this gives $v=a'=1/2$ and $E_r=0$,
+hence $z'=0$ and $|r-m|^2=3/4$. Thus $r\sim q$ with
+$\alpha=1/2$, impossible for a planar neighbor. In either case
+both limiting projections are nonzero with angle at least $\pi/2$,
+proving \eqref{claim}.
+
+\paragraph{Finishing the cover.}
+Fix such a large $j$. Every edge of $D$ meets $P$, so we can
+thicken $D\setminus\inter U_j$ to a compact independent set $Z$.
+Put
+\[
+ G=\inter U_j\cup\inter Z,\qquad V_0=(H\cup B_j)\setminus G .
+\]
+Then $V_0$ is compact in $I(0)$, since $D\subset G$.
+Its edges satisfy \eqref{bound} by \eqref{deficit} and
+\eqref{claim}, as $Q\subset D$. Take a small closed neighborhood
+$V$ of $V_0$ in $K$, still contained in $I(0)$ and satisfying
+\eqref{bound}. Otherwise a sequence of offending points or edges
+would have a subsequence converging to one in $V_0$, by compactness
+and the strict angle condition.
+
+The remaining cap $F\setminus(G\cup\inter V)$ is compact and
+independent because every edge in $F$ is active. It has no edge
+to $U_j$, since $B_j\subset G\cup\inter V$. Add it to $U_j$.
+The enlarged set, $Z$ and $V$ cover $K$, as required.
+Lemma~\ref{walk} now gives \eqref{turn}. Taking three consecutive
+edges on the cycle or ray gives an edge with another inner neighbor
+at each end, completing the proof of Theorem~\ref{main}.
+
+\section{The finite case}
+
+If $K$ is finite and has no strict $5$-partition, we can take a
+simple cycle of length $k\ge7$ in Theorem~\ref{main}. Indeed, in
+the open ball of Section~3 also avoid the finitely many perpendicular
+bisector hyperplanes of diameter edges. They form a null set. The chosen active chord then has unequal endpoint radii,
+so Section~4 gives $V\subset H\cap I(0)$ with
+$w_x\cdot w_y<0$ on every edge. In particular $|\delta(x,y)|<\pi/2$.
+
+Use the singleton cover of $V$ in Lemma~\ref{walk}. The positive
+cycle now consists of diameter edges from the outset. Take a positive
+simple cycle by decomposition, and rotate it to satisfy \eqref{turn}.
+Its total deviation $S$ satisfies
+\[
+ k\pi/3<S<k\pi/2,\qquad S\equiv k\pi\pmod{2\pi}.
+\]
+For $k=3,4,5,6$ the open interval $(k/3,k/2)$ contains no integer
+of the same parity as $k$. For $k=7$ the only possibility is
+$S=3\pi$.
+
+Such a cycle does not rule out a strict $5$-partition. The
+accompanying supplement by Siyuan Li, \emph{A ten-point test for the
+strict inner layer} (\texttt{supplement.pdf}), gives a set admitting
+a strict $4$-partition whose strict inner layer contains a seven-cycle
+with every signed deviation greater than $\pi/3$.
+
+\begin{thebibliography}{9}
+\bibitem{chen}
+Chen Zhisui,
+\href{https://hexagonmath.org/pdf/2612.05638v1}{\emph{Upper Bounds for the Borsuk Numbers in Dimensions Four through Eight}},
+Hexagon 2612.05638v1 (21 December 2026), pp.~2--7.
+Adapted under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\end{document}
